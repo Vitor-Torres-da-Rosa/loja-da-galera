@@ -9,7 +9,23 @@ Site estático: funciona no GitHub Pages, sem servidor.
 2. No repositório: **Settings → Pages → Build and deployment → Source: Deploy from a branch**, branch `main`, pasta `/ (root)`. Salve.
 3. Em 1–2 minutos o site fica em `https://SEU-USUARIO.github.io/loja-da-galera/`.
 
-## Adicionar um app
+## Apps automáticos do GitHub
+
+A loja lê sozinha os repositórios públicos das contas listadas em `github.json`
+(a conta dona do site entra sempre). Cada repositório vira um app:
+
+- **Acessar**: usa o campo *Website* do repositório; se não tiver, o GitHub Pages dele; se não tiver, a página do repositório.
+- **Baixar**: aparece quando a última *Release* tem um arquivo `.apk`, `.exe`, `.zip` etc. e o repositório não tem site.
+- **Categoria**: vem dos *topics* do repositório (`game`, `jogo`, `social`, `music`, `education`, `tool`).
+- Forks, arquivados e o próprio repositório da loja ficam de fora.
+
+Para incluir um amigo, acrescente o usuário dele em `github.json`:
+
+```json
+["Vitor-Torres-da-Rosa", "usuario-do-amigo"]
+```
+
+## Adicionar um app manualmente
 
 Edite `apps.json` (pelo próprio GitHub, no lápis) e acrescente um item:
 

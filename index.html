@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Loja da Galera</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, a friendly app store among friends
+   IDEA an app store shelf: featured banner, category chips, grid of icon tiles, detail sheet
+   PICTURE the featured app banner drawn large in its own colour with a giant icon
+   COLOUR white ground, near-black ink, tomato #ff4f2e leading, deep green #0f7a55 support
+   TYPE Sora 700 + Inter
+   LAYOUT title bar with search + publish; banner full width; chips; auto-fit grid; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121014);--ink:light-dark(#16131a,#f3eff5);--mute:light-dark(#5f5866,#b3abb9);--line:light-dark(#e7e2ea,#2c2730);--card:light-dark(#f6f3f7,#1c1920);--acc:#ff4f2e;--acc-ink:#ffffff;--sup:light-dark(#0f7a55,#3fcf98)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+.bar{display:flex;gap:12px;align-items:center;padding-block:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font:700 22px/1 Sora,sans-serif;letter-spacing:-.02em;margin-right:auto}
+.logo i{width:34px;height:34px;border-radius:10px;background:var(--acc);display:grid;place-items:center;color:#fff;font-style:normal;font-size:18px}
+.search{flex:1 1 220px;max-width:420px;position:relative}
+.search input{width:100%;font:16px Inter,sans-serif;padding:10px 14px 10px 40px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--mute)}
+button{font:600 15px Inter,sans-serif;cursor:pointer;border-radius:999px;border:0;padding:11px 18px;min-height:44px}
+.pri{background:var(--acc);color:var(--acc-ink)}
+.pri:hover{filter:brightness(1.07)}
+.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 60%,transparent);outline-offset:2px}
+h1{font:700 clamp(32px,4.4vw,46px)/1.05 Sora,sans-serif;letter-spacing:-.02em;margin:28px 0 6px}
+.sub{color:var(--mute);margin:0 0 20px}
+.hero{border-radius:24px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:center;padding:clamp(22px,4vw,44px);color:#fff;position:relative;overflow:hidden;cursor:pointer;min-height:240px}
+.hero::after{content:"";position:absolute;right:-80px;top:-80px;width:360px;height:360px;border-radius:50%;background:rgba(255,255,255,.12)}
+.hero::before{content:"";position:absolute;right:120px;bottom:-140px;width:260px;height:260px;border-radius:50%;background:rgba(0,0,0,.12)}
+.hero .ico{width:clamp(96px,14vw,150px);height:clamp(96px,14vw,150px);font-size:clamp(46px,7vw,74px);border-radius:28%;box-shadow:0 10px 0 rgba(0,0,0,.18);background:rgba(255,255,255,.95)}
+.hero h2{font:700 clamp(28px,4vw,44px)/1.05 Sora,sans-serif;letter-spacing:-.02em;margin:4px 0 8px;position:relative}
+.hero p{margin:0 0 14px;max-width:60ch;opacity:.95;position:relative}
+.hero .tag{font-weight:600;font-size:14px;opacity:.9;position:relative}
+.hero .btn{background:#fff;color:#16131a;position:relative}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 18px}
+.chip{background:var(--card);color:var(--ink);border:1px solid var(--line);padding:8px 14px;min-height:40px;font-weight:500}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px;padding-bottom:56px}
+.app{display:flex;gap:14px;align-items:flex-start;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;color:var(--ink);font-weight:400;width:100%}
+.app:hover{border-color:color-mix(in srgb,var(--acc) 50%,var(--line))}
+.ico{flex:none;width:64px;height:64px;border-radius:28%;display:grid;place-items:center;font:700 30px/1 Sora,sans-serif;color:#fff}
+.app b{display:block;font:600 17px/1.25 Sora,sans-serif;margin-bottom:2px;overflow-wrap:anywhere}
+.app small{display:block;color:var(--mute);font-size:14px}
+.app .cat{display:inline-block;margin-top:8px;font-size:13px;color:var(--sup);font-weight:600}
+.app .kind{display:inline-block;margin-left:6px;font-size:13px;font-weight:600;color:var(--acc)}
+a.big{font-size:17px;padding:13px 24px}
+.empty{border:2px dashed var(--line);border-radius:24px;padding:48px 24px;text-align:center}
+.empty h2{font:700 26px/1.1 Sora,sans-serif;margin:0 0 8px}
+.empty p{color:var(--mute);margin:0 0 18px}
+.note{color:var(--mute);font-size:14px;margin:8px 0}
+dialog{border:0;border-radius:24px;padding:0;width:min(560px,calc(100vw - 32px));background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(10,8,12,.55)}
+.sheet{padding:24px}
+.sheet h3{font:700 26px/1.1 Sora,sans-serif;margin:0 0 4px;overflow-wrap:anywhere}
+.top{display:flex;gap:16px;align-items:center;margin-bottom:16px}
+.top .ico{width:84px;height:84px;font-size:40px}
+.desc{white-space:pre-wrap;margin:0 0 18px;overflow-wrap:anywhere}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+a.pri{display:inline-flex;align-items:center;min-height:44px;padding:11px 18px;border-radius:999px;text-decoration:none;font-weight:600}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+.f input,.f select,.f textarea{width:100%;font:16px Inter,sans-serif;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.f textarea{min-height:96px;resize:vertical}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.sw{display:flex;gap:8px;flex-wrap:wrap}
+.sw button{width:36px;height:36px;min-height:36px;padding:0;border-radius:10px;border:3px solid transparent}
+.sw button[aria-pressed=true]{border-color:var(--ink)}
+.err{color:#d42a10;font-size:14px;min-height:20px;margin-top:10px}
+.danger{background:transparent;color:#d42a10;border:1px solid color-mix(in srgb,#d42a10 40%,transparent)}
+.code{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;overflow-x:auto;font-size:14px}
+ol{padding-left:20px}ol li{margin-bottom:6px}
+@media(max-width:600px){.hero{grid-template-columns:1fr}.two{grid-template-columns:1fr}.logo{font-size:19px}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="logo"><i>L</i>Loja da Galera</div>
+  <label class="search" style="margin:0"><span hidden>Buscar</span>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="Buscar apps ou pessoas" autocomplete="off">
+  </label>
+  <button class="pri" id="addBtn">+ Publicar app</button>
+</div></header>
+
+<main class="wrap">
+  <h1>Os apps que a gente fez</h1>
+  <p class="sub" id="count">Carregando a loja…</p>
+  <div id="feat"></div>
+  <div class="chips" id="chips"></div>
+  <p class="note" id="status" hidden></p>
+  <div class="grid" id="grid"></div>
+</main>
+
+<dialog id="detail"><div class="sheet" id="detailBody"></div></dialog>
+
+<dialog id="howto"><div class="sheet">
+  <h3>Publicar um app</h3>
+  <p>A lista de apps fica no arquivo <b>apps.json</b> deste site no GitHub. Para entrar na loja:</p>
+  <ol>
+    <li>Abra o arquivo no GitHub (botão abaixo) e clique no lápis para editar.</li>
+    <li>Copie o modelo abaixo, cole no começo da lista (logo depois do <code>[</code>) e troque pelos dados do seu app.</li>
+    <li>Clique em <b>Commit changes</b>. Se você não tiver acesso ao repositório, o GitHub cria um pedido (pull request) para o dono aprovar.</li>
+  </ol>
+<pre class="code" id="tpl">{
+  "name": "Nome do app",
+  "dev": "Seu nome",
+  "cat": "Jogos",
+  "desc": "O que o app faz.",
+  "kind": "web",
+  "url": "https://...",
+  "color": "#1d5bd8"
+},</pre>
+  <p class="note"><b>kind</b>: "web" para Acessar, "dl" para Baixar. <b>cat</b>: Jogos, Utilidades, Produtividade, Social, Educação, Música ou Outros. Se a lista estiver vazia, cole sem a vírgula do final.</p>
+  <div class="row"><a class="pri" id="editLink" href="#" target="_blank" rel="noopener">Abrir apps.json no GitHub</a><button class="ghost" id="copyBtn">Copiar modelo</button><button class="ghost" data-close-howto>Fechar</button></div>
+</div></dialog>
+
+<script>
+{
+const CATS=['Jogos','Utilidades','Produtividade','Social','Educação','Música','Outros'];
+const COLORS=['#ff4f2e','#0f7a55','#1d5bd8','#e0a100','#c2187a','#6b3fd4','#0e8fa3','#2b2630'];
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const col=a=>COLORS.includes(a.color)||/^#[0-9a-f]{6}$/i.test(a.color||'')?a.color:COLORS[0];
+const goodUrl=u=>typeof u==='string'&&/^https:\/\/\S+$/i.test(u);
+const ico=a=>`<span class="ico" style="background:${col(a)}">${esc((a.name||'?').trim().charAt(0).toUpperCase())}</span>`;
+const act=a=>a.kind==='dl'?'↓ Baixar':'↗ Acessar';
+let apps=[],cat='Todos';
+
+// Link de edição: deduzido do endereço do GitHub Pages (usuario.github.io/repositorio)
+const REPO=(()=>{const m=location.hostname.match(/^([^.]+)\.github\.io$/i);if(!m)return null;const r=location.pathname.split('/').filter(Boolean)[0]||m[1]+'.github.io';return m[1]+'/'+r})();
+$('#editLink').href=REPO?`https://github.com/${REPO}/edit/main/apps.json`:'apps.json';
+
+function render(){
+  const q=$('#q').value.trim().toLowerCase();
+  const used=['Todos',...CATS.filter(c=>apps.some(a=>a.cat===c))];
+  if(!used.includes(cat))cat='Todos';
+  $('#chips').innerHTML=apps.length?used.map(c=>`<button class="chip" aria-pressed="${c===cat}" data-cat="${esc(c)}">${esc(c)}</button>`).join(''):'';
+  const devs=new Set(apps.map(a=>(a.dev||'').trim().toLowerCase()).filter(Boolean));
+  $('#count').textContent=apps.length?`${apps.length} ${apps.length===1?'app':'apps'} de ${devs.size} ${devs.size===1?'pessoa':'pessoas'}. Toque num app para ver os detalhes.`:'Ainda não tem nenhum app na loja.';
+  const f=apps[0];
+  $('#feat').innerHTML=f&&!q&&cat==='Todos'?`<div class="hero" data-i="0" style="background:${col(f)}" role="button" tabindex="0">
+    <span class="ico" style="color:${col(f)}">${esc((f.name||'?').charAt(0).toUpperCase())}</span>
+    <div><span class="tag">Novidade na loja · ${esc(f.cat||'Outros')}</span><h2>${esc(f.name)}</h2><p>${esc((f.desc||'').slice(0,160))}${(f.desc||'').length>160?'…':''}</p>
+    <span class="tag">por ${esc(f.dev)}</span><br><br><button class="btn" data-i="0">${act(f)}</button></div></div>`:'';
+  const list=apps.map((a,i)=>({a,i})).filter(({a})=>(cat==='Todos'||a.cat===cat)&&(!q||[a.name,a.dev,a.desc,a.cat].join(' ').toLowerCase().includes(q)));
+  if(!apps.length){$('#grid').style.display='block';$('#grid').innerHTML=`<div class="empty"><h2>A prateleira está vazia</h2><p>Publique o primeiro app seu ou de um amigo.</p><button class="pri" data-add>+ Publicar app</button></div>`;return}
+  $('#grid').style.display='';
+  $('#grid').innerHTML=list.length?list.map(({a,i})=>`<button class="app" data-i="${i}">${ico(a)}<span><b>${esc(a.name)}</b><small>${esc(a.dev)}</small><span class="cat">${esc(a.cat||'Outros')}</span> <span class="kind">${act(a)}</span></span></button>`).join(''):`<p class="note">Nada encontrado para essa busca.</p>`;
+}
+
+function openDetail(i){
+  const a=apps[i];if(!a)return;
+  $('#detailBody').innerHTML=`<div class="top">${ico(a)}<div><h3>${esc(a.name)}</h3><div style="color:var(--mute)">${esc(a.dev)} · ${esc(a.cat||'Outros')}</div></div></div>
+  <p class="desc">${esc(a.desc||'Sem descrição.')}</p>
+  <div class="row">${goodUrl(a.url)?`<a class="pri big" href="${esc(a.url)}" target="_blank" rel="noopener">${act(a)} app</a>`:'<span class="note">Sem link ainda.</span>'}
+  <button class="ghost" data-close>Fechar</button></div>`;
+  $('#detail').showModal();
+}
+
+document.addEventListener('click',async e=>{
+  const t=e.target;
+  const ch=t.closest('[data-cat]');if(ch){cat=ch.dataset.cat;render();return}
+  if(t.closest('[data-add]')||t.closest('#addBtn')){$('#howto').showModal();return}
+  if(t.closest('[data-close]')){$('#detail').close();return}
+  if(t.closest('[data-close-howto]')){$('#howto').close();return}
+  if(t.closest('#copyBtn')){try{await navigator.clipboard.writeText($('#tpl').textContent);$('#copyBtn').textContent='Copiado!'}catch{$('#copyBtn').textContent='Selecione e copie'}return}
+  const card=t.closest('[data-i]');if(card)openDetail(+card.dataset.i);
+});
+$('#feat').addEventListener('keydown',e=>{if(e.key==='Enter')openDetail(0)});
+for(const d of ['#detail','#howto'])$(d).addEventListener('click',e=>{if(e.target===$(d))$(d).close()});
+$('#q').addEventListener('input',render);
+
+render();
+fetch('apps.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(d=>{
+  apps=Array.isArray(d)?d.filter(a=>a&&a.name):[];render();
+}).catch(()=>{$('#count').textContent='Não foi possível ler o apps.json. Confira se o arquivo existe e é um JSON válido.'});
+}
+</script>
+</body>
+</html>

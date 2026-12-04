@@ -1,0 +1,34 @@
+name: Atualizar apps do GitHub
+
+on:
+  schedule:
+    - cron: '17 * * * *'   # a cada hora
+  workflow_dispatch:        # botão "Run workflow"
+  push:
+    branches: [main]
+    paths: ['github.json', '.github/**']
+
+permissions:
+  contents: write
+
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Gerar github-apps.json
+        run: node .github/scripts/gerar-apps.mjs
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Salvar se mudou
+        run: |
+          if ! git diff --quiet -- github-apps.json || ! git ls-files --error-unmatch github-apps.json >/dev/null 2>&1; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add github-apps.json
+            git commit -m "Atualiza lista de apps do GitHub"
+            git push
+          fi

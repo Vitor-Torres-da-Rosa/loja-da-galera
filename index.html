@@ -181,40 +181,13 @@ for(const d of ['#detail','#howto'])$(d).addEventListener('click',e=>{if(e.targe
 $('#q').addEventListener('input',render);
 
 render();
-const DL=/\.(apk|aab|exe|msi|dmg|pkg|appimage|deb|zip|ipa)$/i;
-const TOPIC={jogos:['game','games','jogo','jogos'],social:['social','chat'],educacao:['education','educacao','estudo'],musica:['music','musica'],util:['tool','tools','utility','util']};
-function catOf(t){t=t||[];const h=k=>TOPIC[k].some(x=>t.includes(x));return h('jogos')?'Jogos':h('social')?'Social':h('educacao')?'Educação':h('musica')?'Música':h('util')?'Utilidades':'Outros'}
-async function getJSON(u){const r=await fetch(u,{headers:{Accept:'application/vnd.github+json'}});if(!r.ok)throw r.status;return r.json()}
-async function fromGithub(user){
-  const key='gh:'+user.toLowerCase();
-  try{const c=JSON.parse(sessionStorage.getItem(key)||'null');if(c&&Date.now()-c.t<600000)return c.apps}catch{}
-  const repos=(await getJSON(`https://api.github.com/users/${encodeURIComponent(user)}/repos?per_page=100&sort=pushed`))
-    .filter(r=>!r.fork&&!r.archived&&!(REPO&&r.full_name.toLowerCase()===REPO.toLowerCase())&&r.name.toLowerCase()!=='loja-da-galera'&&!/\.github\.io$/i.test(r.name));
-  const out=await Promise.all(repos.slice(0,40).map(async(r,i)=>{
-    let url=goodUrl(r.homepage)?r.homepage:r.has_pages?`https://${r.owner.login.toLowerCase()}.github.io/${r.name}/`:'',kind='web';
-    if(!url||r.has_releases!==false){try{const rel=await getJSON(`https://api.github.com/repos/${r.full_name}/releases/latest`);const as=(rel.assets||[]).find(a=>DL.test(a.name));if(as&&!url){url=as.browser_download_url;kind='dl'}else if(as&&url){/* tem site e download: mantém Acessar */}}catch{}}
-    if(!url)url=r.html_url;
-    return{name:r.name.replace(/[-_]+/g,' '),dev:r.owner.login,cat:catOf(r.topics),desc:r.description||'Projeto no GitHub.',kind,url,color:COLORS[(r.id||i)%COLORS.length],gh:true,t:Date.parse(r.pushed_at)||0}
-  }));
-  try{sessionStorage.setItem(key,JSON.stringify({t:Date.now(),apps:out}))}catch{}
-  return out;
-}
 (async()=>{
-  let manual=[],users=[];
-  try{const d=await (await fetch('apps.json',{cache:'no-store'})).json();manual=Array.isArray(d)?d.filter(a=>a&&a.name):[]}catch{$('#status').hidden=false;$('#status').textContent='Não foi possível ler o apps.json.'}
+  let manual=[],auto=[];
+  try{const d=await (await fetch('apps.json',{cache:'no-store'})).json();manual=Array.isArray(d)?d.filter(a=>a&&a.name):[]}catch{}
   apps=manual;render();
-  try{const g=await (await fetch('github.json',{cache:'no-store'})).json();users=Array.isArray(g)?g.filter(u=>typeof u==='string'&&/^[a-z0-9-]{1,39}$/i.test(u)):[]}catch{}
-  if(REPO)users.unshift(REPO.split('/')[0]);
-  users=[...new Set(users.map(u=>u.toLowerCase()))];
-  if(!users.length)return;
-  $('#count').textContent='Buscando apps no GitHub…';
-  let res;
-  try{const pre=await (await fetch('github-apps.json',{cache:'no-store'})).json();if(!Array.isArray(pre)||!pre.length)throw 0;res=[{status:'fulfilled',value:pre.filter(a=>a&&a.name&&goodUrl(a.url)).map(a=>({...a,color:a.color||COLORS[(a.id||0)%COLORS.length]}))}]}
-  catch{res=await Promise.allSettled(users.map(fromGithub))}
-  const seen=new Set(manual.map(a=>(a.url||'').toLowerCase()).concat(manual.map(a=>(a.name||'').toLowerCase())));
-  const auto=res.flatMap(r=>r.status==='fulfilled'?r.value:[]).filter(a=>!seen.has(a.url.toLowerCase())&&!seen.has(a.name.toLowerCase())).sort((a,b)=>b.t-a.t);
-  if(res.some(r=>r.status==='rejected')){$('#status').hidden=false;$('#status').textContent='Alguma conta do GitHub não pôde ser lida agora (limite de acessos ou usuário inexistente). Tente de novo mais tarde.'}
-  apps=manual.concat(auto);render();
+  try{const d=await (await fetch('github-apps.json',{cache:'no-store'})).json();auto=Array.isArray(d)?d.filter(a=>a&&a.name&&goodUrl(a.url)).map(a=>({...a,color:a.color||COLORS[(a.id||0)%COLORS.length]})):[]}catch{}
+  const seen=new Set(manual.flatMap(a=>[(a.url||'').toLowerCase(),(a.name||'').toLowerCase()]));
+  apps=manual.concat(auto.filter(a=>!seen.has(a.url.toLowerCase())&&!seen.has(a.name.toLowerCase())));render();
 })();
 }
 </script>

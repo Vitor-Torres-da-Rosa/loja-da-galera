@@ -1,5 +1,17 @@
 [
  {
+  "name": "finanz",
+  "dev": "Vitor-Torres-da-Rosa",
+  "cat": "Outros",
+  "desc": "Projeto no GitHub.",
+  "kind": "web",
+  "url": "https://vitor-torres-da-rosa.github.io/finanz/",
+  "icon": "https://vitor-torres-da-rosa.github.io/finanz/icon-192.png",
+  "gh": true,
+  "t": 1796915018000,
+  "id": 1357768866
+ },
+ {
   "name": "reinos de pedra",
   "dev": "Vitor-Torres-da-Rosa",
   "cat": "Outros",
@@ -34,18 +46,6 @@
   "gh": true,
   "t": 1796383005000,
   "id": 1482701948
- },
- {
-  "name": "finanz",
-  "dev": "Vitor-Torres-da-Rosa",
-  "cat": "Outros",
-  "desc": "Projeto no GitHub.",
-  "kind": "web",
-  "url": "https://vitor-torres-da-rosa.github.io/finanz/",
-  "icon": "https://vitor-torres-da-rosa.github.io/finanz/icon-192.png",
-  "gh": true,
-  "t": 1796297410000,
-  "id": 1357768866
  },
  {
   "name": "boltfit",

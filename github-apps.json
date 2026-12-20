@@ -1,5 +1,17 @@
 [
  {
+  "name": "reinos de pedra",
+  "dev": "Vitor-Torres-da-Rosa",
+  "cat": "Outros",
+  "desc": "Projeto no GitHub.",
+  "kind": "dl",
+  "url": "https://github.com/Vitor-Torres-da-Rosa/reinos-de-pedra/releases/download/v7/Reinos-de-Pedra.apk",
+  "icon": "",
+  "gh": true,
+  "t": 1797777072000,
+  "id": 1486055769
+ },
+ {
   "name": "finanz",
   "dev": "Vitor-Torres-da-Rosa",
   "cat": "Outros",
@@ -22,18 +34,6 @@
   "gh": true,
   "t": 1797261182000,
   "id": 1496506162
- },
- {
-  "name": "reinos de pedra",
-  "dev": "Vitor-Torres-da-Rosa",
-  "cat": "Outros",
-  "desc": "Projeto no GitHub.",
-  "kind": "dl",
-  "url": "https://github.com/Vitor-Torres-da-Rosa/reinos-de-pedra/releases/download/v1/Reinos-de-Pedra.apk",
-  "icon": "",
-  "gh": true,
-  "t": 1796753728000,
-  "id": 1486055769
  },
  {
   "name": "Projeto jogo ",
